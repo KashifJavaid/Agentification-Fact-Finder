@@ -57,6 +57,12 @@ streamlit run src/apps/streamlit_app.py --server.port 8501
 python src/apps/desktop_app_qt.py
 ```
 
+### 🎥 Demo videos
+
+[![Watch demo 1](https://img.youtube.com/vi/1h03Uun6zOU/hqdefault.jpg)](https://www.youtube.com/watch?v=1h03Uun6zOU)
+
+[![Watch demo 2](https://img.youtube.com/vi/AxdfEggx_OE/hqdefault.jpg)](https://www.youtube.com/watch?v=AxdfEggx_OE)
+
 ## 🧪 Testing
 
 ```bash
