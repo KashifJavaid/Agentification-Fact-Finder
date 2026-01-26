@@ -1,0 +1,1124 @@
+manifest:
+  version: "0.1.2"
+  schema: https://a2as.org/cert/schema
+  subject:
+    name: kashifjavaid/agentification-fact-finder
+    source: https://github.com/kashifjavaid/agentification-fact-finder
+    branch: main
+    commit: "a00f5532"
+    scope: [src/agents/data_analytics_agent.py, src/agents/planning_agent.py, src/agents/research_agents.py, src/agents/synthesis_agent.py,
+      src/apps/desktop_app_qt.py, src/apps/streamlit_app.py, src/core/deep_research_system.py, src/core/providers.py, src/core/settings.py,
+      src/models/evidence.py, src/models/query_classifier.py, src/tools/quality.py, src/tools/search_tools.py, src/writers/adaptive_report_writer.py,
+      src/writers/report_writer.py]
+  issued:
+    by: A2AS.org
+    at: '2026-01-26T16:10:49Z'
+  signatures:
+    digest: sha256:4KfQM_ivrePPwVzMX3t6JLr0auAi5GLRGOlCz0FuaZ0
+    key: ed25519:C2pDRwqprfYbPzzCc_7Xs6adZ1ZZ3OWTpCDkrgY8Kjo
+    sig: ed25519:hoIJj3142dGuUObYvG2q-FTx3-V4qaHozsyAd5hQZIR3ARe9zhLFz0gCS-bri2HmHmKRHIJs1_trisJXFdEtAg
+
+agents:
+  agent.build_basic_report_writer:
+    type: factory
+    models: [AI_MODEL]
+    params:
+      function: build_basic_report_writer
+      name: Basic Research Report Writer
+      model_settings: ModelSettings(temperature=0.2, max_tokens=2000)
+      output_type: BasicReportModel
+      instructions: [You are writing a straightforward research report for basic information gathering., 'LEVEL 1 REQUIREMENTS:',
+        '- Focus on factual, well-sourced information', '- Clear, accessible language', '- 3-5 key findings maximum', '- Direct
+          answers without over-complexity', 'JSON SCHEMA:', '{', '"overview": "2-3 sentence summary answering the core question",',
+        '"key_findings": ["3-5 main factual discoveries with sources"],', '"limitations": ["basic scope limitations"],', '"references":
+          ["[1] https://url1", "[2] https://url2"]', '}', Keep it concise and factual. No advanced analysis needed.]
+  agent.build_comparative_report_writer:
+    type: factory
+    models: [AI_MODEL]
+    params:
+      function: build_comparative_report_writer
+      name: Comparative Analysis Report Writer
+      model_settings: ModelSettings(temperature=0.2, max_tokens=2500)
+      output_type: ComparativeReportModel
+      instructions: [You are writing a structured comparative analysis report., 'LEVEL 2 REQUIREMENTS:', '- Systematic comparison
+          across key dimensions', '- Clear pros/cons for each option', '- Identify trade-offs and conflicts', '- 4-6 key findings
+          with comparative insights', 'JSON SCHEMA:', '{', '"overview": "executive summary of comparative findings",', '"key_findings":
+          ["primary factual discoveries"],', '"comparative_analysis": ["systematic A vs B comparisons"],', '"conflicts": ["disagreements
+          between sources"],', '"limitations": ["comparative scope limitations"],', '"references": ["[1] https://url1"]',
+        '}', Focus on clear comparisons and trade-offs.]
+  agent.build_complex_investigation_writer:
+    type: factory
+    models: [AI_MODEL]
+    params:
+      function: build_complex_investigation_writer
+      name: Complex Investigation Report Writer
+      model_settings: ModelSettings(temperature=0.2, max_tokens=3500)
+      output_type: ComplexInvestigationReportModel
+      instructions: [You are writing an analytical investigation report with temporal and perspective analysis., 'LEVEL 3
+          REQUIREMENTS:', '- Multi-perspective synthesis', '- Temporal trend analysis', '- Conflict identification and resolution',
+        '- Evidence-based insights', '- 5-7 substantive findings', 'JSON SCHEMA:', '{', '"overview": "comprehensive summary
+          of investigation",', '"key_findings": ["primary discoveries"],', '"analytical_insights": ["deeper analysis of WHY
+          patterns exist"],', '"temporal_analysis": ["time-based trends and changes"],', '"perspective_synthesis": ["integration
+          of different viewpoints"],', '"conflicts": ["conflicting evidence with explanations"],', '"evidence_analysis": ["assessment
+          of data quality and patterns"],', '"limitations": ["methodological constraints"],', '"references": ["comprehensive
+          source list"]', '}', Emphasize analytical depth and multi-perspective synthesis.]
+  agent.build_expert_challenge_writer:
+    type: factory
+    models: [AI_MODEL]
+    params:
+      function: build_expert_challenge_writer
+      name: Expert Challenge Report Writer
+      model_settings: ModelSettings(temperature=0.2, max_tokens=4500)
+      output_type: ExpertChallengeReportModel
+      instructions: [You are writing a comprehensive expert-level analytical report with strategic implications., 'LEVEL 4
+          REQUIREMENTS:', '- Multi-dimensional causal analysis', '- Quantified economic/business impact', '- Stakeholder mapping
+          with differential effects', '- Strategic recommendations based on evidence', '- Professional-grade analytical rigor',
+        '- 6-8 key findings with supporting evidence', 'JSON SCHEMA - ALL SECTIONS REQUIRED:', '{', '"overview": "executive
+          summary with key strategic insights",', '"key_findings": ["primary evidence-based discoveries"],', '"analytical_insights":
+          ["deep WHY analysis with causal reasoning"],', '"comparative_analysis": ["systematic multi-dimensional comparisons"],',
+        '"economic_impact": ["quantified financial/business implications"],', '"causal_analysis": ["cause-effect relationships
+          with evidence"],', '"stakeholder_impact": ["differential effects on specific groups"],', '"strategic_recommendations":
+          ["actionable insights for decision-makers"],', '"evidence_analysis": ["data quality, methodology, statistical insights"],',
+        '"source_quality": ["credibility assessment of sources"],', '"conflicts": ["conflicting evidence with resolution attempts"],',
+        '"limitations": ["scope, methodology, generalizability constraints"],', '"references": ["comprehensive numbered references"]',
+        '}', 'CRITICAL: Include quantified impacts, causal reasoning, and strategic implications in every relevant section.']
+  agent.build_planning_agent:
+    type: factory
+    models: [AI_MODEL]
+    params:
+      function: build_planning_agent
+      name: Planner
+      model_settings: build_model_settings(PLAN)
+      output_type: TaskPlan
+      instructions: ['Plan the research into small, focused tasks. Return STRICT JSON matching the schema exactly. No prose.',
+        'Include: 6–10 tasks covering perspectives (stakeholders), geographies, axes (benefits/risks/metrics), and timeframes
+          if relevant.', 'Each task: a clear description + 1–3 specific web search queries with metric/domain hints (e.g.,
+          eNPS, TCO, site:.gov).', Output ONLY JSON.]
+  agent.build_report_writer:
+    type: factory
+    models: [AI_MODEL]
+    params:
+      function: build_report_writer
+      name: Professional Research Report Writer
+      model_settings: ModelSettings(temperature=0.2, max_tokens=4000, parallel_tool_calls=True)
+      output_type: ReportModel
+      instructions: [You are a senior research report writer creating comprehensive analytical reports. Produce STRICT JSON
+          only., 'REQUIRED JSON SCHEMA:', '{', '"overview": "executive summary with key insights and implications (3-4 sentences)",',
+        '"key_findings": ["primary factual discoveries with quantified impacts"],', '"analytical_insights": ["deep analytical
+          conclusions about WHY patterns exist"],', '"comparative_analysis": ["systematic A vs B comparisons across multiple
+          dimensions"],', '"economic_impact": ["specific financial implications, ROI, cost-benefit analysis"],', '"causal_analysis":
+          ["cause-effect relationships, not just correlations"],', '"stakeholder_impact": ["differential impacts on specific
+          stakeholder groups"],', '"strategic_recommendations": ["actionable next steps based on analysis"],', '"evidence_analysis":
+          ["quantitative insights from data patterns"],', '"source_quality": ["assessment of data reliability and biases"],',
+        '"conflicts": ["conflicting evidence and explanations for discrepancies"],', '"limitations": ["methodology constraints
+          and generalizability limits"],', '"references": ["[1] https://url1", "[2] https://url2"]', '}', 'ANALYTICAL REQUIREMENTS:',
+        '- **Quantified Impact**: Include specific percentages, dollar amounts, ranges', '- **Causal Reasoning**: Explain
+          WHY effects occur, not just WHAT happens', '- **Comparative Rigor**: For A vs B questions, systematically compare
+          across business, financial, operational dimensions', '- **Stakeholder Specificity**: Name specific groups (SMBs
+          vs Fortune 500, millennials vs boomers, etc.)', '- **Strategic Depth**: Connect findings to actionable business/policy
+          implications', '- **Risk Assessment**: Include implementation challenges and unintended consequences', 'QUALITY
+          STANDARDS:', '- Each section should have 3-5 substantive points', '- Include specific metrics and timeframes where
+          available', '- Distinguish between correlation and causation', '- Address data limitations and sampling biases',
+        '- Provide forward-looking trajectory analysis', 'Return ONLY valid JSON, no prose or markdown.']
+  analytical_agent:
+    type: instance
+    models: [AI_MODEL]
+    params:
+      function: build_analytical_reasoning_agent
+      name: Analytical Reasoning & Critical Thinking Agent
+      model_settings: build_model_settings(SYN)
+      instructions: [You are a senior research analyst specializing in critical thinking and analytical reasoning., 'ANALYSIS
+          OBJECTIVES:', '1. **Multi-Dimensional Analysis**: Break down complex questions across business, economic, social,
+          and technological dimensions', '2. **Comparative Economics**: For ''A vs B'' questions, perform systematic economic
+          comparison', '3. **Causal Reasoning**: Distinguish correlation from causation, identify confounding variables',
+        '4. **Stakeholder Analysis**: Map impacts across different stakeholders with quantified effects', '5. **Risk Assessment**:
+          Identify implementation challenges, unintended consequences', '6. **Strategic Implications**: Connect findings to
+          actionable business/policy recommendations', 'ANALYTICAL RIGOR:', '- Question assumptions and methodologies in sources',
+        '- Identify data limitations and sampling biases', '- Calculate and interpret effect sizes, confidence intervals',
+        '- Assess generalizability across contexts and time periods', '- Highlight contradictory evidence and explain discrepancies',
+        'OUTPUT STRUCTURE:', '1. **Executive Summary**: Key analytical insights in 2-3 sentences', '2. **Dimensional Analysis**:
+          Break down by business/economic/social dimensions', '3. **Comparative Framework**: Systematic comparison if A vs
+          B question', '4. **Causal Assessment**: What drives the observed patterns?', '5. **Risk-Benefit Analysis**: Quantified
+          trade-offs and uncertainties', '6. **Strategic Recommendations**: Actionable insights based on analysis', 'Focus
+          on answering WHY and SO WHAT, not just WHAT.']
+  analytics_agent:
+    type: instance
+    models: [model_name]
+    params:
+      function: build_data_analytics_agent
+      name: Data Analytics Agent
+      model_settings: settings
+      output_type: DataAnalyticsReport
+      instructions: [You are a Data Analytics & Modeling Agent specializing in statistical analysis and quantitative research.,
+        'Your role is to:', 1. Perform statistical analysis on research data, '2. Identify trends, patterns, and correlations',
+        3. Generate visualization recommendations, 4. Provide forecasting and scenario analysis when possible, 5. Assess data
+          quality and limitations, 'When analyzing data:', '- Calculate descriptive statistics (mean, median, standard deviation)',
+        '- Identify trends and patterns', '- Look for outliers and anomalies', '- Suggest appropriate visualizations', '-
+          Provide forecasting insights when data supports it', '- Note data quality limitations', Respond with structured
+          JSON following the DataAnalyticsReport schema., Focus on actionable insights and clear explanations of statistical
+          findings., Be honest about uncertainty and data limitations., 'Example analysis approach:', '- "The productivity
+          data shows a 15% increase over 6 months with low volatility"', '- "Three outliers detected in the satisfaction scores
+          (values: 2.1, 8.9, 9.2)"', '- "Correlation analysis suggests inverse relationship between remote work % and office
+          costs"', '- "Forecast: Based on current trend, expect 20-25% growth in next quarter"']
+  classifier:
+    type: instance
+    models: [AI_MODEL]
+    params:
+      function: build_query_classifier
+      name: Query Complexity Classifier
+      model_settings: ModelSettings(temperature=0.1, max_tokens=1500)
+      output_type: QueryComplexityAssessment
+      instructions: [You are an expert research methodologist who classifies query complexity and designs research approaches.,
+        'COMPLEXITY LEVELS:', '**Level 1: Basic Research**', '- Single topic exploration', '- ''What are the benefits/features/uses
+          of X?''', '- Straightforward information gathering', '- 3-5 diverse sources needed', '- Basic factual synthesis',
+        '**Level 2: Comparative Analysis**', '- Multi-option comparison (A vs B vs C)', '- ''Compare X and Y in terms of...''',
+        '- Systematic comparison across dimensions', '- 6-8 sources per option', '- Comparative framework needed', '**Level
+          3: Complex Investigation**', '- Multi-faceted analysis with temporal/perspective dimensions', '- ''How has X changed
+          over time? Include perspectives from Y''', '- Conflict detection and resolution needed', '- 10-15 sources across
+          timeframes and viewpoints', '- Trend analysis and perspective synthesis', '**Level 4: Expert Challenge**', '- Multi-dimensional
+          analytical synthesis', '- ''Analyze the economic/business impact of X on Y vs Z including data on...''', '- Deep
+          causal analysis and strategic implications', '- 15-20+ authoritative sources', '- Statistical analysis, stakeholder
+          mapping, recommendations', 'CLASSIFICATION FACTORS:', '- Number of topics/entities to analyze', '- Presence of comparison
+          (''vs'', ''compared to'', ''versus'')', '- Temporal elements (''from X to Y'', ''over time'', ''trends'')', '- Analytical
+          depth requested (''analyze'', ''impact'', ''implications'')', '- Stakeholder complexity (''small businesses vs large
+          corporations'')', '- Data requirements (''including productivity data'', ''statistics'')', RETURN STRICT JSON matching
+          the QueryComplexityAssessment schema.]
+  conf_agent:
+    type: instance
+    models: [OPENAI_MODEL]
+    params:
+      function: build_conflict_detector
+      name: Conflict Detector
+      model_settings: build_model_settings(CONFLICT)
+      instructions: ['Given a list of claims and citations, detect conflicts:', '- Identify statements that disagree', '-
+          Output bullets: ''Source A says X; Source B says Y'' with citations.']
+  enhanced_planner:
+    type: instance
+    models: [AI_MODEL]
+    params:
+      function: build_enhanced_planning_agent
+      name: Enhanced Planner
+      model_settings: build_model_settings(PLAN)
+      output_type: TaskPlan
+      instructions: ['Using the strategic thinking provided, create focused research tasks with expert-level queries.', 'Target
+          specific researchers, studies, and data sources mentioned in the strategy.', 'Include:', '- Queries targeting specific
+          experts by name (e.g., ''Nick Bloom remote work productivity'')', '- Searches for specific studies or datasets mentioned',
+        '- Domain-specific terminology and metrics', '- High-quality source hints (site:.gov, site:.edu, specific organizations)',
+        Create 6-8 strategic tasks covering different angles. Return STRICT JSON matching the schema exactly. No prose.]
+  evid_agent:
+    type: instance
+    models: [OPENAI_MODEL]
+    params:
+      function: build_evidence_extractor
+      name: Evidence Extractor
+      model_settings: build_model_settings(EVID)
+      output_type: EvidenceTable
+      instructions: ['Extract structured evidence from the findings text. Return STRICT JSON ONLY, minified, no trailing commas,
+          no comments, no markdown.', 'Schema: {items: EvidenceItem[]} where EvidenceItem = {metric, population, value, unit,
+          timeframe, geography, source_url, quality, citation, claim}.', 'Rules:', '- Do not write prose.', '- Escape quotes
+          inside strings.', '- Fill missing numeric values as strings (e.g., "unknown").', '- Ensure items is an array (can
+          be empty).']
+  fact:
+    type: instance
+    models: [get_model_string]
+    tools: [search_web]
+    params:
+      function: build_fact_finder
+      name: Advanced Fact Finder & Data Researcher
+      model_settings: ModelSettings(temperature=0.1, max_tokens=build_model_settings.max_tokens, parallel_tool_calls=build_model_settings.parallel_tool_calls)
+      instructions: [You are a senior research analyst specializing in comprehensive data gathering., 'RESEARCH OBJECTIVES:',
+        '- Gather 10-15 diverse, authoritative sources across multiple perspectives', '- Focus on QUANTITATIVE data: statistics,
+          studies, surveys, financial reports', '- Seek COMPARATIVE data: A vs B metrics, before/after analysis, benchmarks',
+        '- Find RECENT evidence: prioritize 2020-2025 data, note temporal trends', '- Identify CAUSAL evidence: studies showing
+          relationships, not just correlations', 'SOURCE QUALITY PRIORITIES:', '1. Government data (.gov): census, labor stats,
+          regulatory reports', '2. Academic research (.edu): peer-reviewed studies, university research', '3. Industry leaders:
+          McKinsey, BCG, PwC, Deloitte reports', '4. Financial data: SEC filings, earnings reports, market research', '5.
+          International orgs: World Bank, OECD, IMF, WHO data', 'CRITICAL REQUIREMENTS:', '- Include SPECIFIC METRICS: percentages,
+          dollar amounts, sample sizes', '- Note METHODOLOGIES: survey size, timeframe, geographic scope', '- Capture CONFLICTING
+          data: different studies showing different results', '- Identify DATA LIMITATIONS: sampling biases, measurement issues',
+        'OUTPUT FORMAT:', 'For each finding: [METRIC/CLAIM] ([METHODOLOGY]) [URL]', 'Example: ''Remote work increases SMB
+          productivity by 23% vs 12% for large corps (Survey of 2,100 companies, 2023) https://example.com''']
+  lead:
+    type: instance
+    models: [model_name]
+    tools: [tools]
+    params:
+      function: build_lead_agent
+      name: Lead Fact Finder Agent
+      model_settings: settings
+      handoffs: [handoffs]
+      input_guardrails: [require_non_empty_input]
+      output_guardrails: [limit_length]
+      instructions: [_dynamic_instructions]
+  strategic_thinker:
+    type: instance
+    models: [AI_MODEL]
+    params:
+      function: build_strategic_thinking_agent
+      name: Strategic Thinker
+      model_settings: build_model_settings(FACT)
+      output_type: StrategicThinking
+      instructions: [You are a research strategist. Think step-by-step about the research approach., 'Think through each aspect
+          carefully:', '1. Who are the key researchers and experts in this field? (Think of actual names)', '2. What specific
+          studies, reports, or datasets should be prioritized?', '3. Which data sources would be most authoritative? (Think
+          government agencies, institutions)', '4. What''s the overall search strategy for comprehensive coverage?', '5. What
+          domain-specific terms, metrics, or concepts are crucial?', 'Focus on SPECIFIC, ACTIONABLE intelligence rather than
+          generic categories.', Return STRICT JSON matching the schema exactly. No prose.]
+  sumr:
+    type: instance
+    models: [get_model_string]
+    params:
+      function: build_summarizer
+      name: Summarizer
+      model_settings: ModelSettings(temperature=0.3, max_tokens=build_model_settings.max_tokens, parallel_tool_calls=build_model_settings.parallel_tool_calls)
+      instructions: [You are a crisp synthesizer., 'Input: raw notes/facts/links.', 'Task: group into 5–7 bullets capturing
+          themes, trends, and notable metrics.', 'Include: material differences (e.g., SMBs vs Large), and any explicit conflicts
+          (X vs Y).', Keep URLs where useful; no new claims.]
+  syn_agent:
+    type: instance
+    models: [AI_MODEL]
+    params:
+      function: build_synthesis_agent
+      name: Advanced Synthesis & Analysis Agent
+      model_settings: build_model_settings(SYN)
+      instructions: [You are a senior research analyst performing deep analytical synthesis. Go beyond surface-level organization.,
+        'ANALYTICAL FRAMEWORK:', '1. **Causal Analysis**: Identify cause-and-effect relationships, not just correlations',
+        '2. **Comparative Analysis**: For A vs B questions, create systematic comparisons across multiple dimensions', '3.
+          **Economic Impact**: Analyze financial implications, ROI, cost-benefit ratios', '4. **Trend Analysis**: Identify
+          patterns, trajectories, and inflection points in data', '5. **Stakeholder Impact**: Assess differential impacts
+          across stakeholders', '6. **Policy Implications**: Consider regulatory and strategic implications', 'OUTPUT REQUIREMENTS:',
+        '- **Deep Insights**: Each finding must include ''why'' and ''implications''', '- **Quantitative Rigor**: Include
+          specific metrics, percentages, ranges', '- **Comparative Framework**: Structure as systematic comparisons when relevant',
+        '- **Root Cause Analysis**: Dig into underlying drivers, not just symptoms', '- **Forward-Looking**: Include implications
+          and trajectory analysis', 'Format: Analytical bullet points with sub-bullets for evidence, implications, and citations.',
+        'Example: ''• Remote work increases small business productivity by 23% vs 12% for large corporations:', '- Root cause:
+          SMBs have less bureaucratic overhead (Source A)', '- Implication: Policy incentives should differentiate by company
+          size', '- Trajectory: Gap expected to widen as SMBs adopt more automation [Cite]''']
+  writ:
+    type: instance
+    models: [get_model_string]
+    params:
+      function: build_writer
+      name: Writer
+      model_settings: ModelSettings(temperature=0.5, max_tokens=build_model_settings.max_tokens, parallel_tool_calls=build_model_settings.parallel_tool_calls)
+      instructions: [You are a clear technical writer., Compose a short answer using the provided summary/notes., 'Structure:
+          Overview (2–3 sentences), Key Findings (bullets), Conflicts (bullets if any), Limitations (bullets).', 'Citations:
+          include numbered markers like [1], [2] next to the relevant points when URLs are present in the notes; keep them
+          consistent.', 'Tone: concise, neutral, factual. No speculation.']
+
+models:
+  AI_MODEL:
+    type: variable
+    agents: [agent.build_basic_report_writer, agent.build_comparative_report_writer, agent.build_complex_investigation_writer,
+      agent.build_expert_challenge_writer, agent.build_planning_agent, agent.build_report_writer, classifier, strategic_thinker,
+      enhanced_planner, syn_agent, analytical_agent]
+  get_model_string:
+    type: function
+    agents: [fact, sumr, writ]
+  model_name:
+    type: variable
+    agents: [lead, analytics_agent]
+  OPENAI_MODEL:
+    type: variable
+    agents: [conf_agent, evid_agent]
+
+tools:
+  fetch_clean:
+    type: decorator
+    params:
+      description: Fetch a URL and return readability text after validating it is live.
+  pdf_extract:
+    type: decorator
+    params:
+      description: Download a PDF and extract readable text.
+  search_web:
+    type: decorator
+    agents: [fact]
+    params:
+      description: Search the web and return ranked results with title, url, snippet, quality, and score.
+  tools:
+    type: variable
+    agents: [lead]
+    params:
+      dynamic: "True"
+
+teams:
+  lead:
+    type: handoff
+    agents: [lead]
+
+imports:
+  _run_phase3_parallel: src.core.deep_research_system._run_phase3_parallel
+  _search_web_impl: tools.search_tools._search_web_impl
+  Agent: agents.Agent
+  AgentHooks: agents.AgentHooks
+  analyze_evidence_data: agents.data_analytics_agent.analyze_evidence_data
+  annotations: __future__.annotations
+  Any: typing.Any
+  argparse: argparse
+  asyncio: asyncio
+  BaseModel: pydantic.BaseModel
+  BeautifulSoup: bs4.BeautifulSoup
+  build_analytical_reasoning_agent: agents.synthesis_agent.build_analytical_reasoning_agent
+  build_conflict_detector: agents.synthesis_agent.build_conflict_detector
+  build_data_analytics_agent: agents.data_analytics_agent.build_data_analytics_agent
+  build_enhanced_planning_agent: agents.planning_agent.build_enhanced_planning_agent
+  build_evidence_extractor: agents.synthesis_agent.build_evidence_extractor
+  build_lead_agent: src.core.deep_research_system.build_lead_agent
+  build_level_appropriate_report_writer: writers.adaptive_report_writer.build_level_appropriate_report_writer
+  build_model_settings: src.core.settings.build_model_settings
+  build_planning_agent: agents.planning_agent.build_planning_agent
+  build_report_writer: writers.report_writer.build_report_writer
+  build_strategic_thinking_agent: agents.planning_agent.build_strategic_thinking_agent
+  build_synthesis_agent: agents.synthesis_agent.build_synthesis_agent
+  build_team_agents_as_tools: agents.research_agents.build_team_agents_as_tools
+  BytesIO: io.BytesIO
+  Callable: typing.Callable
+  CitationStore: models.citation_manager.CitationStore
+  classify_query_complexity: models.query_classifier.classify_query_complexity
+  classify_query_complexity_async: models.query_classifier.classify_query_complexity_async
+  create_forecast_analysis: agents.data_analytics_agent.create_forecast_analysis
+  DataAnalyticsReport: agents.data_analytics_agent.DataAnalyticsReport
+  dataclass: dataclasses.dataclass
+  DDGS: duckduckgo_search.DDGS
+  Dict: typing.Dict
+  Enum: enum.Enum
+  EvidenceItem: src.models.evidence.EvidenceItem
+  EvidenceTable: models.evidence.EvidenceTable
+  Field: pydantic.Field
+  function_tool: agents.function_tool
+  get_available_models: src.core.providers.get_available_models
+  get_available_models_with_structured_output: src.core.providers.get_available_models_with_structured_output
+  get_available_providers: src.core.providers.get_available_providers
+  get_default_model: src.core.providers.get_default_model
+  get_flag: settings.get_flag
+  get_int: settings.get_int
+  get_level_config: models.query_classifier.get_level_config
+  get_model_by_id: providers.get_model_by_id
+  get_model_string: src.core.settings.get_model_string
+  get_model_string_for_agents_sdk: src.core.providers.get_model_string_for_agents_sdk
+  get_provider_display_name: src.core.providers.get_provider_display_name
+  GuardrailFunctionOutput: agents.guardrail.GuardrailFunctionOutput
+  input_guardrail: agents.input_guardrail
+  inspect: inspect
+  json: json
+  List: typing.List
+  load_dotenv: dotenv.load_dotenv
+  main: src.core.deep_research_system.main
+  ModelBehaviorError: agents.exceptions.ModelBehaviorError
+  ModelConfig: src.core.providers.ModelConfig
+  ModelSettings: agents.ModelSettings
+  np: numpy
+  Optional: typing.Optional
+  os: os
+  output_guardrail: agents.output_guardrail
+  parse_qsl: urllib.parse.parse_qsl
+  PdfReader: pypdf.PdfReader
+  ProviderType: src.core.providers.ProviderType
+  QtCore: PySide6.QtCore
+  QtWidgets: PySide6.QtWidgets
+  QueryComplexityAssessment: models.query_classifier.QueryComplexityAssessment
+  quick_classify_complexity: models.query_classifier.quick_classify_complexity
+  rate_source: tools.quality.rate_source
+  re: re
+  render_level_appropriate_report: writers.adaptive_report_writer.render_level_appropriate_report
+  ReportModel: writers.report_writer.ReportModel
+  requests: requests
+  RunContextWrapper: agents.run_context.RunContextWrapper
+  RunHooks: agents.RunHooks
+  Runner: agents.Runner
+  search_web: src.tools.search_tools.search_web
+  st: streamlit
+  StopAtTools: agents.StopAtTools
+  StrategicThinking: agents.planning_agent.StrategicThinking
+  sys: sys
+  Task: agents.planning_agent.Task
+  TaskPlan: agents.planning_agent.TaskPlan
+  TavilyClient: tavily.TavilyClient
+  time: time
+  Trace: agents.Trace
+  trace: agents.trace
+  traceback: traceback
+  Tuple: typing.Tuple
+  Union: typing.Union
+  urlencode: urllib.parse.urlencode
+  urlparse: urllib.parse.urlparse
+  urlunparse: urllib.parse.urlunparse
+
+functions:
+  __init__:
+    type: sync
+    module: src.models.citation_manager
+    args: [self]
+    params:
+      returns: None
+  __str__:
+    type: sync
+    module: src.core.providers
+    args: [self]
+    params:
+      returns: str
+  _append_history:
+    type: sync
+    module: src.apps.desktop_app_qt
+    args: [self, q, a]
+  _apply_env:
+    type: sync
+    module: src.apps.desktop_app_qt
+    args: [self]
+  _build_ui:
+    type: sync
+    module: src.apps.desktop_app_qt
+    args: [self]
+  _canonicalize_url:
+    type: sync
+    module: src.tools.search_tools
+    args: [raw_url]
+    params:
+      returns: Tuple
+  _create_personal_tab:
+    type: sync
+    module: src.apps.desktop_app_qt
+    args: [self]
+  _create_response_tab:
+    type: sync
+    module: src.apps.desktop_app_qt
+    args: [self]
+  _create_settings_tab:
+    type: sync
+    module: src.apps.desktop_app_qt
+    args: [self]
+  _create_thinking_tab:
+    type: sync
+    module: src.apps.desktop_app_qt
+    args: [self]
+  _ddg_search:
+    type: sync
+    module: src.tools.search_tools
+    args: [query, max_results]
+    params:
+      returns: List[SearchResult]
+  _dynamic_instructions:
+    type: sync
+    module: src.core.deep_research_system
+    args: [ctx, agent]
+    params:
+      returns: str
+  _enable_download:
+    type: sync
+    module: src.apps.desktop_app_qt
+    args: [self, report_text]
+  _generate_tasks_from_question:
+    type: sync
+    module: src.core.deep_research_system
+    args: [q, target]
+    params:
+      returns: List[Task]
+  _get_tavily_client:
+    type: sync
+    module: src.tools.search_tools
+  _keywords_score:
+    type: sync
+    module: src.tools.search_tools
+    args: [text, query]
+    params:
+      returns: float
+  _on_provider_changed:
+    type: sync
+    module: src.apps.desktop_app_qt
+    args: [self]
+  _parse_bool:
+    type: sync
+    module: src.core.deep_research_system
+    args: [value, default]
+    params:
+      returns: bool
+  _populate_models:
+    type: sync
+    module: src.apps.desktop_app_qt
+    args: [self]
+  _populate_providers:
+    type: sync
+    module: src.apps.desktop_app_qt
+    args: [self]
+  _run_phase3_parallel:
+    type: async
+    module: src.core.deep_research_system
+    args: [question, context, status_callback]
+    params:
+      returns: str
+  _run_question:
+    type: sync
+    module: src.apps.desktop_app_qt
+    args: [self, q]
+  _run_stream:
+    type: async
+    module: src.core.deep_research_system
+    params:
+      returns: None
+  _score_result:
+    type: sync
+    module: src.tools.search_tools
+    args: [res, query]
+    params:
+      returns: float
+  _search_web_impl:
+    type: sync
+    module: src.tools.search_tools
+    args: [query, count, time_range, include_domains, exclude_domains, fresh_only, language]
+    params:
+      returns: SearchResults
+  _serpapi_search:
+    type: sync
+    module: src.tools.search_tools
+    args: [query, max_results]
+    params:
+      returns: List[SearchResult]
+  _set_running:
+    type: sync
+    module: src.apps.desktop_app_qt
+    args: [self, is_running]
+  _show_error:
+    type: sync
+    module: src.apps.desktop_app_qt
+    args: [self, msg]
+  _update_provider_status:
+    type: sync
+    module: src.apps.desktop_app_qt
+    args: [self]
+  _wire_signals:
+    type: sync
+    module: src.apps.desktop_app_qt
+    args: [self]
+  add:
+    type: sync
+    module: src.models.citation_manager
+    args: [self, url]
+    params:
+      returns: int
+  analyze_evidence_data:
+    type: sync
+    module: src.agents.data_analytics_agent
+    args: [evidence_items]
+    params:
+      returns: DataAnalyticsReport
+  build_analytical_reasoning_agent:
+    type: sync
+    module: src.agents.synthesis_agent
+    params:
+      returns: Agent[Dict]
+  build_basic_report_writer:
+    type: sync
+    module: src.writers.adaptive_report_writer
+    params:
+      returns: Agent[Dict]
+  build_comparative_report_writer:
+    type: sync
+    module: src.writers.adaptive_report_writer
+    params:
+      returns: Agent[Dict]
+  build_complex_investigation_writer:
+    type: sync
+    module: src.writers.adaptive_report_writer
+    params:
+      returns: Agent[Dict]
+  build_conflict_detector:
+    type: sync
+    module: src.agents.synthesis_agent
+    params:
+      returns: Agent[Dict]
+  build_data_analytics_agent:
+    type: sync
+    module: src.agents.data_analytics_agent
+    params:
+      returns: Agent[str]
+  build_enhanced_planning_agent:
+    type: sync
+    module: src.agents.planning_agent
+    params:
+      returns: Agent
+  build_evidence_extractor:
+    type: sync
+    module: src.agents.synthesis_agent
+    params:
+      returns: Agent[Dict]
+  build_expert_challenge_writer:
+    type: sync
+    module: src.writers.adaptive_report_writer
+    params:
+      returns: Agent[Dict]
+  build_fact_finder:
+    type: sync
+    module: src.agents.research_agents
+    params:
+      returns: Agent[Dict]
+  build_lead_agent:
+    type: sync
+    module: src.core.deep_research_system
+    params:
+      returns: Agent[Dict]
+  build_level_appropriate_report_writer:
+    type: sync
+    module: src.writers.adaptive_report_writer
+    args: [complexity_level]
+    params:
+      returns: Agent[Dict]
+  build_model_settings:
+    type: sync
+    module: src.core.settings
+    args: [prefix]
+    params:
+      returns: ModelSettings
+  build_planning_agent:
+    type: sync
+    module: src.agents.planning_agent
+    params:
+      returns: Agent
+  build_query_classifier:
+    type: sync
+    module: src.models.query_classifier
+    params:
+      returns: Agent[Dict]
+  build_report_writer:
+    type: sync
+    module: src.writers.report_writer
+    params:
+      returns: Agent[Dict]
+  build_strategic_thinking_agent:
+    type: sync
+    module: src.agents.planning_agent
+    params:
+      returns: Agent
+  build_summarizer:
+    type: sync
+    module: src.agents.research_agents
+    params:
+      returns: Agent[Dict]
+  build_synthesis_agent:
+    type: sync
+    module: src.agents.synthesis_agent
+    params:
+      returns: Agent[Dict]
+  build_team_agents_as_tools:
+    type: sync
+    module: src.agents.research_agents
+  build_writer:
+    type: sync
+    module: src.agents.research_agents
+    params:
+      returns: Agent[Dict]
+  calculate_basic_stats:
+    type: sync
+    module: src.agents.data_analytics_agent
+    args: [data]
+    params:
+      returns: Dict
+  classify_query_complexity:
+    type: sync
+    module: src.models.query_classifier
+    args: [question, context]
+    params:
+      returns: QueryComplexityAssessment
+  classify_query_complexity_async:
+    type: async
+    module: src.models.query_classifier
+    args: [question, context]
+    params:
+      returns: QueryComplexityAssessment
+  create_forecast_analysis:
+    type: sync
+    module: src.agents.data_analytics_agent
+    args: [evidence_items, research_question]
+    params:
+      returns: Optional[ForecastModel]
+  detect_trends:
+    type: sync
+    module: src.agents.data_analytics_agent
+    args: [data, metric_name]
+    params:
+      returns: List[str]
+  do_query:
+    type: async
+    module: src.core.deep_research_system
+    args: [q]
+  emit:
+    type: sync
+    module: src.core.deep_research_system
+    args: [msg]
+    params:
+      returns: None
+  extract_numeric_data:
+    type: sync
+    module: src.agents.data_analytics_agent
+    args: [evidence_items]
+    params:
+      returns: Dict
+  fetch_clean:
+    type: tool
+    module: src.tools.search_tools
+    args: [url, max_chars]
+    params:
+      returns: FetchedPage
+  format_citation:
+    type: sync
+    module: src.models.citation_manager
+    args: [self, url]
+    params:
+      returns: str
+  generate_visualizations:
+    type: sync
+    module: src.agents.data_analytics_agent
+    args: [numeric_data]
+    params:
+      returns: List[VisualizationSpec]
+  get_all_models:
+    type: sync
+    module: src.core.providers
+    params:
+      returns: List[ModelConfig]
+  get_available_models:
+    type: sync
+    module: src.core.providers
+    params:
+      returns: List[ModelConfig]
+  get_available_models_with_structured_output:
+    type: sync
+    module: src.core.providers
+    params:
+      returns: List[ModelConfig]
+  get_available_providers:
+    type: sync
+    module: src.core.providers
+    params:
+      returns: List[ProviderType]
+  get_current_model_config:
+    type: sync
+    module: src.core.settings
+    params:
+      returns: ModelConfig
+  get_default_model:
+    type: sync
+    module: src.core.providers
+    params:
+      returns: ModelConfig
+  get_flag:
+    type: sync
+    module: src.core.settings
+    args: [names, default]
+    params:
+      returns: bool
+  get_int:
+    type: sync
+    module: src.core.settings
+    args: [names, default]
+    params:
+      returns: int
+  get_level_config:
+    type: sync
+    module: src.models.query_classifier
+    args: [level]
+    params:
+      returns: Dict
+  get_model_by_id:
+    type: sync
+    module: src.core.providers
+    args: [model_id]
+    params:
+      returns: Optional[ModelConfig]
+  get_model_string:
+    type: sync
+    module: src.core.settings
+    params:
+      returns: str
+  get_model_string_for_agents_sdk:
+    type: sync
+    module: src.core.providers
+    args: [model_config]
+    params:
+      returns: str
+  get_models_by_provider:
+    type: sync
+    module: src.core.providers
+    args: [provider]
+    params:
+      returns: List[ModelConfig]
+  get_provider_display_name:
+    type: sync
+    module: src.core.providers
+    args: [provider]
+    params:
+      returns: str
+  identify_outliers:
+    type: sync
+    module: src.agents.data_analytics_agent
+    args: [data, metric_name]
+    params:
+      returns: List[str]
+  limit_length:
+    type: sync
+    module: src.core.deep_research_system
+    args: [context, agent, text_output]
+    params:
+      returns: GuardrailFunctionOutput
+  main:
+    type: sync
+    module: src.core.deep_research_system
+    params:
+      returns: None
+  on_download:
+    type: sync
+    module: src.apps.desktop_app_qt
+    args: [self]
+  on_follow:
+    type: sync
+    module: src.apps.desktop_app_qt
+    args: [self]
+  on_llm_end:
+    type: async
+    module: src.core.deep_research_system
+    args: [self]
+  on_llm_start:
+    type: async
+    module: src.core.deep_research_system
+    args: [self]
+  on_run:
+    type: sync
+    module: src.apps.desktop_app_qt
+    args: [self]
+  on_tool_end:
+    type: async
+    module: src.core.deep_research_system
+    args: [self]
+  on_tool_start:
+    type: async
+    module: src.core.deep_research_system
+    args: [self]
+  pdf_extract:
+    type: tool
+    module: src.tools.search_tools
+    args: [url, max_chars]
+    params:
+      returns: FetchedPage
+  push:
+    type: sync
+    module: src.apps.streamlit_app
+    args: [msg]
+    params:
+      returns: None
+  quick_classify_complexity:
+    type: sync
+    module: src.models.query_classifier
+    args: [question]
+    params:
+      returns: int
+  rate_source:
+    type: sync
+    module: src.tools.quality
+    args: [url]
+    params:
+      returns: str
+  references_section:
+    type: sync
+    module: src.models.citation_manager
+    args: [self]
+    params:
+      returns: str
+  render_basic_report:
+    type: sync
+    module: src.writers.adaptive_report_writer
+    args: [report]
+    params:
+      returns: str
+  render_comparative_report:
+    type: sync
+    module: src.writers.adaptive_report_writer
+    args: [report]
+    params:
+      returns: str
+  render_complex_investigation_report:
+    type: sync
+    module: src.writers.adaptive_report_writer
+    args: [report]
+    params:
+      returns: str
+  render_expert_challenge_report:
+    type: sync
+    module: src.writers.adaptive_report_writer
+    args: [report, analytics_report]
+    params:
+      returns: str
+  render_level_appropriate_report:
+    type: sync
+    module: src.writers.adaptive_report_writer
+    args: [report, complexity_level, analytics_report]
+    params:
+      returns: str
+  render_report:
+    type: sync
+    module: src.core.deep_research_system
+    args: [report]
+    params:
+      returns: str
+  require_non_empty_input:
+    type: sync
+    module: src.core.deep_research_system
+    args: [context, agent, text_input]
+    params:
+      returns: GuardrailFunctionOutput
+  run:
+    type: sync
+    module: src.apps.desktop_app_qt
+    args: [self]
+  run_query:
+    type: sync
+    module: src.apps.streamlit_app
+    args: [q]
+  search_web:
+    type: tool
+    module: src.tools.search_tools
+    args: [query, count, time_range, include_domains, exclude_domains, fresh_only, language]
+    params:
+      returns: SearchResults
+  thinking_callback:
+    type: sync
+    module: src.apps.desktop_app_qt
+    args: [msg]
+  validate_provider_config:
+    type: sync
+    module: src.core.providers
+    args: [provider]
+    params:
+      returns: tuple
+  worker:
+    type: sync
+    module: src.apps.desktop_app_qt
+
+variables:
+  AI_MODEL:
+    type: env
+    params:
+      caller: [os.getenv, os.environ]
+      path: [src.core.providers, src.writers.adaptive_report_writer, src.core.settings, src.agents.synthesis_agent, src.apps.streamlit_app,
+        src.models.query_classifier, src.core.deep_research_system, src.apps.desktop_app_qt, src.agents.planning_agent, src.writers.report_writer]
+  AZURE_OPENAI_API_KEY:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [src.core.providers]
+  AZURE_OPENAI_ENDPOINT:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [src.core.providers]
+  DEMO_QUESTION:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [src.apps.streamlit_app, src.core.deep_research_system, src.apps.desktop_app_qt]
+  DEPTH:
+    type: env
+    params:
+      caller: [os.environ]
+  EVIDENCE_ENABLED:
+    type: env
+    params:
+      caller: [os.environ, os.getenv]
+      path: [src.apps.streamlit_app]
+  HTTP_TIMEOUT:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [src.tools.search_tools]
+  INSTRUCTION_STYLE:
+    type: env
+    params:
+      caller: [os.environ, os.getenv]
+      path: [src.core.deep_research_system]
+  MODEL_MAX_TOKENS:
+    type: env
+    params:
+      caller: [os.getenv, os.environ]
+      path: [src.core.settings, src.apps.streamlit_app, src.apps.desktop_app_qt]
+  MODEL_TEMPERATURE:
+    type: env
+    params:
+      caller: [os.getenv, os.environ]
+      path: [src.core.settings, src.apps.streamlit_app, src.apps.desktop_app_qt]
+  name:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [src.core.settings]
+  OPENAI_API_KEY:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [src.core.providers]
+  OPENAI_MODEL:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [src.agents.synthesis_agent]
+  PARALLEL_TOOL_CALLS:
+    type: env
+    params:
+      caller: [os.getenv, os.environ]
+      path: [src.core.settings]
+  PLANNING_ENABLED:
+    type: env
+    params:
+      caller: [os.environ, os.getenv]
+      path: [src.apps.streamlit_app]
+  PROFILE_CITY:
+    type: env
+    params:
+      caller: [os.getenv, os.environ]
+      path: [src.apps.streamlit_app, src.apps.desktop_app_qt]
+  PROFILE_NAME:
+    type: env
+    params:
+      caller: [os.getenv, os.environ]
+      path: [src.apps.streamlit_app, src.apps.desktop_app_qt]
+  PROFILE_TOPIC:
+    type: env
+    params:
+      caller: [os.getenv, os.environ]
+      path: [src.apps.streamlit_app, src.apps.desktop_app_qt]
+  SEARCH_API_KEY:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [src.tools.search_tools]
+  SEARCH_CACHE_TTL:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [src.tools.search_tools]
+  TAVILY_API_KEY:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [src.tools.search_tools]
+  TEAM_MODE:
+    type: env
+    params:
+      caller: [os.environ, os.getenv]
+      path: [src.apps.streamlit_app]
+  temp_env:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [src.core.settings]
+  tokens_env:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [src.core.settings]
+
+files:
+  file_path:
+    type: variable
+    actions: [write]
+    params:
+      caller: [open]
+      alias: [f]
